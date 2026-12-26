@@ -4,7 +4,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - name: Build and release unsigned IPA
@@ -28,3 +28,4 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r DameiLife-unsigned.ipa Payload
           gh release create "ipa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" DameiLife-unsigned.ipa --title "DameiLife unsigned IPA ${GITHUB_RUN_NUMBER}" --notes "Unsigned IPA built by GitHub Actions."
+
