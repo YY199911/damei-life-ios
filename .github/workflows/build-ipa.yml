@@ -14,6 +14,15 @@ jobs:
         run: |
           set -euo pipefail
           unzip -o "大美生活-iOS工程.zip" -d proj
+          (
+            cd proj/ios-app
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+            npx cap sync ios
+          )
           PROJECT_PATH=$(find proj -name "*.xcodeproj" -print -quit)
           if [ -z "$PROJECT_PATH" ]; then
             echo "No .xcodeproj found under proj"
@@ -28,4 +37,6 @@ jobs:
           cp -R build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r DameiLife-unsigned.ipa Payload
           gh release create "ipa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" DameiLife-unsigned.ipa --title "DameiLife unsigned IPA ${GITHUB_RUN_NUMBER}" --notes "Unsigned IPA built by GitHub Actions."
+
+
 
